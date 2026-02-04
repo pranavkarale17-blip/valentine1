@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Disha 💖</title>
+
+<style>
+body {
+margin: 0;
+min-height: 100vh;
+background:
+radial-gradient(circle at top, #ff9a9e, #fad0c4, #ffe6f0);
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: 'Poppins', sans-serif;
+overflow-x: hidden;
+}
+
+/* MAIN CARD */
+.card, .yes-screen {
+background: white;
+padding: 40px;
+border-radius: 28px;
+text-align: center;
+box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+max-width: 420px;
+animation: fadeIn 1.3s ease;
+}
+
+h1 {
+color: #ff4d6d;
+}
+
+h2 {
+color: #ff758f;
+font-weight: 500;
+}
+
+p {
+color: #555;
+font-size: 15px;
+line-height: 1.7;
+}
+
+.heart {
+font-size: 55px;
+animation: heartbeat 1.4s infinite;
+margin: 15px 0;
+}
+
+/* BUTTONS */
+.buttons {
+margin-top: 25px;
+position: relative;
+height: 60px;
+}
+
+button {
+padding: 12px 26px;
+border-radius: 30px;
+border: none;
+font-size: 15px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+#yes {
+background: #ff4d6d;
+color: white;
+}
+
+#yes:hover {
+transform: scale(1.1);
+}
+
+#no {
+background: #ffd6e0;
+color: #ff4d6d;
+position: absolute;
+}
+
+/* PHOTOS */
+.photos {
+display: flex;
+gap: 10px;
+justify-content: center;
+margin: 20px 0;
+}
+
+.photos img {
+width: 90px;
+border-radius: 18px;
+box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+transition: 0.4s;
+}
+
+.photos img:hover {
+transform: scale(1.1) rotate(2deg);
+}
+
+/* GIFTS */
+.gifts button {
+margin: 10px;
+background: #ff758f;
+color: white;
+}
+
+/* CERTIFICATE */
+.certificate {
+display: none;
+margin-top: 20px;
+padding: 20px;
+border: 2px dashed #ff4d6d;
+border-radius: 20px;
+background: #fff0f5;
+}
+
+/* QUIZ */
+.quiz {
+display: none;
+margin-top: 20px;
+}
+
+@keyframes heartbeat {
+0%,100% { transform: scale(1); }
+50% { transform: scale(1.25); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN QUESTION -->
+<div class="card" id="mainCard">
+<h1>Hey Disha 🌸</h1>
+<h2>I have something special for you…</h2>
+
+<p>
+Every smile of yours makes my day brighter.<br>
+Every thought of you makes my heart softer.
+</p>
+
+<div class="heart">💗</div>
+
+<h1>Will you be my Valentine? 💌</h1>
+
+<div class="buttons">
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no" onmouseover="moveNo()">No 🙈</button>
+</div>
+</div>
+
+<!-- YES SCREEN -->
+<div class="yes-screen" id="yesScreen" style="display:none">
+<h1>YAYYY!! 🥹💖</h1>
+<div class="heart">💘</div>
+
+<p>
+This Valentine just became magical ✨<br>
+Because of you, Disha 💕
+</p>
+
+<!-- PHOTOS -->
+<div class="photos">
+<img src="cat1.jpg">
+<img src="cat2.jpg">
+<img src="cat3.jpg">
+</div>
+
+<!-- GIFTS -->
+<div class="gifts">
+<button onclick="showQuiz()">🎁 Virtual Bouquet</button>
+<button onclick="showCertificate()">📜 Certificate</button>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz" id="quiz">
+<p><b>Quick Question 💕</b></p>
+<p>Who is the prettiest girl ever?</p>
+<button onclick="quizAnswer()">Disha 🥰</button>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="certificate" id="certificate">
+<h2>💖 CERTIFICATE 💖</h2>
+<p>
+This is to officially certify that<br><br>
+<b>Disha</b><br><br>
+is the **Prettiest, Cutest & Most Special Girl** 💕<br>
+forever and always.
+</p>
+</div>
+</div>
+
+<script>
+function moveNo() {
+const noBtn = document.getElementById("no");
+const x = Math.random() * 200 - 100;
+const y = Math.random() * 100 - 50;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked() {
+document.getElementById("mainCard").style.display = "none";
+document.getElementById("yesScreen").style.display = "block";
+}
+
+function showQuiz() {
+document.getElementById("quiz").style.display = "block";
+}
+
+function quizAnswer() {
+alert("Correct answer 🥰💐 You win unlimited love!");
+}
+
+function showCertificate() {
+document.getElementById("certificate").style.display = "block";
+}
+</script>
+
+</body>
+</html>
